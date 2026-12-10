@@ -25,7 +25,7 @@ highlight_2_image: ""
 highlight_2_alt: ""
 highlight_3_image: ""
 highlight_3_alt: ""
-code_url: "https://github.com/victoriaf55/cake-robot"
+code_url: ""
 slides_url: ""
 ---
 
