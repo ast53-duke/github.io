@@ -10,17 +10,13 @@ team: "Karram Abboud, Jaime Chueca Arteaga, Victoria Feng, Sofia Trejo Rivera"
 # Use site-root paths, beginning with /assets/. Do not add the baseurl here.
 card_image: "/assets/images/kinova-project.png"
 card_image_alt: "Kinova arm holding the orange icing dispenser above a round cake form, with an overhead view of the icing circle."
-show_main_image: false
-main_image: ""
-main_image_alt: ""
-main_image_caption: ""
+main_image: "/assets/images/kinova-project.png"
+main_image_alt: "Kinova arm tracing an icing circle on a round cake form with the custom orange dispenser."
 # YouTube takes precedence if both sources are set.
 youtube_embed_url: ""
 video_mp4: "/assets/videos/Cake Decorator.mp4"
 video_captions: ""
 video_description: ""
-simulation_video: "/assets/videos/cake-decorator-sim.mp4"
-simulation_captions: ""
 diagram_image: "/assets/images/kinova-system.png"
 diagram_alt: "System diagram connecting the RealSense camera and operator measurements to cake detection, design generation, MoveIt arm control, and the Arduino-driven icing dispenser."
 highlight_1_image: "/assets/images/kinova-detection.png"
@@ -29,8 +25,7 @@ highlight_2_image: ""
 highlight_2_alt: ""
 highlight_3_image: ""
 highlight_3_alt: ""
-code_url: ""
-report_url: ""
+code_url: "https://github.com/victoriaf55/cake-robot"
 slides_url: ""
 ---
 
@@ -91,12 +86,6 @@ An Arduino Uno controls the motor through a DRV8825 driver. The ROS 2 code sends
 
 We also used Gazebo and RViz to test the arm with the dispenser attached. A simulated camera supplied color and depth images so we could test recognition and drawing together. Gazebo simulated the arm and compression plate, while RViz displayed the frosting and planning scene.
 
-{% if page.simulation_video and page.simulation_video != '' %}
-### Simulation demo
-
-{% include local-video.html src=page.simulation_video captions=page.simulation_captions title="Cake decorator simulation" %}
-{% endif %}
-
 ## Challenges and Iterations
 
 Our main challenges were designing the end effector, extruding icing in simulation, and integrating computer vision to detect the cake boundary.
@@ -109,7 +98,7 @@ The dispenser went through several versions. We moved the electronics off the to
 
 ### Demonstrated outcomes and limitations
 
-We brought cake detection, arm motion, and icing extrusion together in the physical system. The physical demo above shows the arm tracing an icing circle. The drawing program includes circle, star, and smiley face designs.
+We brought cake detection, arm motion, and icing extrusion together in the physical system. The still image above shows the arm tracing an icing circle. The drawing program includes circle, star, and smiley face designs.
 
 The system still depends on accurate camera measurements, and refilling the dispenser and resetting the plunger are manual tasks. The simulation uses a simplified flow model; it does not account for icing pressure, consistency, or material continuing to leave the nozzle after the motor stops.
 
