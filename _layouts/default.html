@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.data.profile.name | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true"></span></a>
+    <nav aria-label="Main navigation"><a href="{{ '/' | relative_url }}#projects">Projects</a><a href="{{ '/' | relative_url }}#about">About</a></nav>
+  </header>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="site-footer wrap">
+    <p>{{ site.data.profile.name | escape }}<span>{{ site.data.profile.role | escape }} · {{ site.data.profile.university | escape }}</span></p>
+    <div class="footer-links">
+      {% assign email = site.data.profile.email | strip %}{% if email != '' %}<a href="mailto:{{ email | escape }}">Email</a>{% endif %}
+      {% assign github = site.data.profile.github_url | strip %}{% if github != '' %}<a href="{{ github | escape }}">GitHub</a>{% endif %}
+      {% assign linkedin = site.data.profile.linkedin_url | strip %}{% if linkedin != '' %}<a href="{{ linkedin | escape }}">LinkedIn</a>{% endif %}
+      <a href="{{ '/' | relative_url }}#projects">View projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

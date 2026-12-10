@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<section class="hero" id="about" aria-labelledby="intro-title">
+  <p class="eyebrow">{{ site.data.profile.university | escape }} <span aria-hidden="true">/</span> {{ site.data.profile.role | escape }}</p>
+  <h1 id="intro-title">{{ site.data.profile.name | escape }}<span aria-hidden="true">.</span></h1>
+  <div class="hero-bottom"><p>{{ site.data.profile.introduction | escape }}</p><a class="text-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="project-list" id="projects" aria-labelledby="projects-title">
+  <div class="section-heading"><h2 id="projects-title">Selected projects</h2><span class="eyebrow">Engineering portfolio</span></div>
+  {% assign projects = site.projects | sort: 'order' %}
+  {% for project in projects %}
+  <article class="project-card">
+    {% include media.html src=project.card_image alt=project.card_image_alt label="Project photograph" placeholder=project.title guidance="Placeholder · Project photo to be added." %}
+    <div class="card-content">
+      <p class="eyebrow">{% if project.featured %}Featured project{% else %}Project{% endif %} <span aria-hidden="true">/ {{ forloop.index | prepend: '0' }}</span></p>
+      <h3><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+      <p>{{ project.summary | escape }}</p>
+      <a class="text-link" href="{{ project.url | relative_url }}">View project <span aria-hidden="true">↗</span><span class="sr-only">: {{ project.title | escape }}</span></a>
+    </div>
+  </article>
+  {% endfor %}
+</section>

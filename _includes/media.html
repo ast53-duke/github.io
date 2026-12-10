@@ -1,0 +1,16 @@
+{% assign media_src = include.src | default: '' | strip %}
+{% assign media_exists = false %}
+{% for file in site.static_files %}{% if file.path == media_src %}{% assign media_exists = true %}{% endif %}{% endfor %}
+<figure class="media {{ include.class }}">
+  {% if media_src != '' and media_exists %}
+    <img src="{{ media_src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+    {% assign caption = include.caption | default: '' | strip %}{% if caption != '' %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+  {% else %}
+    <div class="media-placeholder">
+      <span class="placeholder-cross" aria-hidden="true">+</span>
+      <span class="eyebrow">{{ include.label | default: 'Project image' | escape }}</span>
+      <strong>{{ include.placeholder | default: 'Photo to be added' | escape }}</strong>
+      <span class="placeholder-note">{{ include.guidance | default: 'Placeholder · Add an original project photo.' | escape }}</span>
+    </div>
+  {% endif %}
+</figure>

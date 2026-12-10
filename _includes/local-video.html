@@ -1,0 +1,12 @@
+{% assign local_video = include.src | default: '' | strip %}
+{% assign local_video_exists = false %}
+{% for file in site.static_files %}{% if file.path == local_video %}{% assign local_video_exists = true %}{% endif %}{% endfor %}
+{% if local_video != '' and local_video_exists %}
+<video class="local-video" controls playsinline preload="metadata" aria-label="{{ include.title | escape }}">
+  <source src="{{ local_video | relative_url }}" type="video/mp4">
+  {% assign local_captions = include.captions | default: '' | strip %}{% if local_captions != '' %}<track kind="captions" src="{{ local_captions | relative_url }}" srclang="en" label="English" default>{% endif %}
+  Your browser does not support video. <a href="{{ local_video | relative_url }}">Download {{ include.title | escape }}</a>.
+</video>
+{% else %}
+<div class="video-placeholder"><span class="play-mark" aria-hidden="true">▷</span><p>{{ include.title | escape }} · Video to be added.</p></div>
+{% endif %}

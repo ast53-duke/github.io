@@ -1,0 +1,23 @@
+title: Sofia Trejo Rivera | Engineering Portfolio
+name: Sofia Trejo Rivera
+description: Engineering projects by Sofia Trejo Rivera, an ECE/CS student at Duke University.
+url: "https://ast53-duke.github.io"
+baseurl: "/github.io"
+lang: en
+markdown: kramdown
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
