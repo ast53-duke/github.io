@@ -29,8 +29,8 @@ highlight_2_image: ""
 highlight_2_alt: ""
 highlight_3_image: ""
 highlight_3_alt: ""
-code_url: "https://github.com/victoriaf55/cake-robot"
-report_url: "/assets/documents/ME_442_Robotics_Final_Writeup.pdf"
+code_url: ""
+report_url: ""
 slides_url: ""
 ---
 
